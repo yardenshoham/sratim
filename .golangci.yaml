@@ -1,0 +1,20 @@
+version: "2"
+linters:
+  enable:
+    - forbidigo
+    - godot
+    - paralleltest
+    - revive
+    - testifylint
+    - staticcheck
+  exclusions:
+    presets:
+      - comments
+      - std-error-handling
+    rules:
+      - path: pkg/web/templates/
+        linters: [revive, staticcheck]
+        text: "should not use dot imports"
+      - path: pkg/database/movies.go
+        linters: [revive]
+        text: "returns unexported type"
